@@ -339,7 +339,7 @@ if dynamic_tags:
     # Call module function to get additional tags
 ```
 
-## Language Detection (`utils.py:detect_language()`)
+## Language Detection (`utils.py:detect_content_language()`)
 
 ### Purpose
 

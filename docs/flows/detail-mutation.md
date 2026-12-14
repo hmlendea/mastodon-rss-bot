@@ -25,7 +25,7 @@ sequenceDiagram
     Main->>Main: Process link (shortlink, privacy frontends, cleanup, monetise)
     Main->>Main: Build author string (INCLUDE_AUTHOR)
     Main->>Main: Build tags string (feed tags + CLI tags + dynamic tags)
-    Main->>Main: Detect language (utils.detect_language)
+    Main->>Main: Detect language (utils.detect_content_language)
     Main->>Main: Apply text replacements (text_replacements.py)
     Main->>Main: Assemble status text
     Main->>Main: Truncate to 500 chars
@@ -159,7 +159,7 @@ link = monetised
 - Prefix with `#`
 - Join with spaces
 
-### 6. Language Detection (`utils.detect_language()`)
+### 6. Language Detection (`utils.detect_content_language()`)
 
 **Algorithm**:
 1. Check for Romanian diacritics (ă, â, î, ș, ț)

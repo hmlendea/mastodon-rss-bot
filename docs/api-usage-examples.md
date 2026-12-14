@@ -94,15 +94,15 @@ db.close()
 ### Using Utility Functions
 
 ```python
-from utils import detect_language, try_import
+from utils import detect_content_language, try_import
 
 # Detect language
 text = "Acesta este un text în limba română."
-lang = detect_language(text)
+lang = detect_content_language(text)
 print(lang)  # Output: "ro"
 
 text_en = "This is an English text."
-lang = detect_language(text_en)
+lang = detect_content_language(text_en)
 print(lang)  # Output: "en"
 
 # Try importing optional module
@@ -422,7 +422,7 @@ def test_pipeline_with_mock():
 ```python
 # debug_entry.py - Inspect a single entry without posting
 import feedparser
-from utils import detect_language
+from utils import detect_content_language
 
 feed = feedparser.parse("https://example.com/feed.xml")
 entry = feed.entries[0]
@@ -431,7 +431,7 @@ print(f"Title: {entry.title}")
 print(f"Link: {entry.link}")
 print(f"Published: {entry.published}")
 print(f"Summary: {entry.summary[:200]}...")
-print(f"Language: {detect_language(entry.title)}")
+print(f"Language: {detect_content_language(entry.title)}")
 print(f"Tags: {[t.term for t in entry.get('tags', [])]}")
 ```
 
