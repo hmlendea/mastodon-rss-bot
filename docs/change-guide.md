@@ -126,7 +126,7 @@ def migrate_v1_to_v2(db):
 ### 4. Utility Changes (`utils.py`)
 
 **Functions**:
-- `detect_language()`
+- `detect_content_language()`
 - `try_import()`
 
 **Requirements**:

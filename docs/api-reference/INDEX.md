@@ -55,7 +55,7 @@ This section documents the programmatic interfaces of the mastodon-rss-bot appli
 
 | Symbol | Type | Description |
 |--------|------|-------------|
-| `detect_language(text)` | Function | Returns 'ro' or 'en' |
+| `detect_content_language(text)` | Function | Returns 'ro' or 'en' |
 | `try_import(module_name)` | Function | Dynamic import, returns module or None |
 
 ## Extension Points

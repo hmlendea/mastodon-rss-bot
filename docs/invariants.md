@@ -52,7 +52,7 @@ This document defines the invariants — properties that must always hold true �
 |-----------|-------------|------------|
 | **Status length ≤ 500** | Final text truncated to 500 chars | `len(text) <= 500` |
 | **Media count ≤ 4** | At most 4 media attachments | `len(media_ids) <= 4` |
-| **Language field set** | `language` parameter from `detect_language()` | Code inspection |
+| **Language field set** | `language` parameter from `detect_content_language()` | Code inspection |
 | **Visibility default** | Default visibility (public) unless configured | Mastodon.py default |
 
 ### Media Handling

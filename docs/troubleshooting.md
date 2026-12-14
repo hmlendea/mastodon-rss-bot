@@ -583,7 +583,7 @@ db.close()
 python -c "import config; print(config.INCLUDE_AUTHOR, config.MAXIMUM_TOOTS_COUNT)"
 
 # Test utils
-python -c "from utils import detect_language; print(detect_language('Test text'))"
+python -c "from utils import detect_content_language; print(detect_content_language('Test text'))"
 ```
 
 ### Mock External Services

@@ -54,7 +54,7 @@ tests/
 |--------|-------------------|-------------------|
 | `config.py` | `load_config()` | 5 |
 | `database.py` | `init_db()`, `get_last_entry_posted()`, `save_posted_entry()` | 8 |
-| `utils.py` | `detect_language()`, `try_import()` | 10 |
+| `utils.py` | `detect_content_language()`, `try_import()` | 10 |
 | `main.py` | `parse_args()`, hashing, date parsing, title extraction, ad filter, link processing, truncation | 25 |
 
 #### 2. Integration Tests
@@ -161,25 +161,25 @@ class TestSavePostedEntry:
 ### `test_utils.py`
 
 ```python
-class TestDetectLanguage:
+class TestDetectContentLanguage:
     def test_detects_romanian_diacritics(self):
         """Text with diacritics returns 'ro'."""
-        # Act: detect_language("Și eu am fost acolo")
+        # Act: detect_content_language("Și eu am fost acolo")
         # Assert: result == 'ro'
 
     def test_detects_romanian_keywords(self):
         """Text with RO keywords returns 'ro'."""
-        # Act: detect_language("pentru cu și în")
+        # Act: detect_content_language("pentru cu și în")
         # Assert: result == 'ro'
 
     def test_detects_english(self):
         """English text returns 'en'."""
-        # Act: detect_language("the and for with")
+        # Act: detect_content_language("the and for with")
         # Assert: result == 'en'
 
     def test_defaults_english_on_empty(self):
         """Empty text returns 'en'."""
-        # Act: detect_language("")
+        # Act: detect_content_language("")
         # Assert: result == 'en'
 
 class TestTryImport:

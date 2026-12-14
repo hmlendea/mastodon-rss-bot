@@ -60,10 +60,10 @@ headers = {'User-Agent': ua.random}
 
 ## Language Detection
 
-### Implementation (`utils.py:detect_language()`)
+### Implementation (`utils.py:detect_content_language()`)
 
 ```python
-def detect_language(text):
+def detect_content_language(text):
     # Check Romanian diacritics
     romanian_chars = set('ăâîșțĂÂÎȘȚ')
     if any(c in text for c in romanian_chars):

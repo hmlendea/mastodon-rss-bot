@@ -1,40 +1,45 @@
+"""Utility functions for Mastodon RSS Bot."""
+
 import importlib.util
 import os
+from typing import Any, Optional, TypeVar
 
-def determine_content_language(text):
-    language = 'en'
 
-    if ('ă' in text or 'â' in text or 'î' in text or 'ș' in text or 'ț' in text):
-        language = 'ro'
+T = TypeVar("T")
+
+
+def detect_content_language(text: str) -> str:
+    """Detect content language based on diacritics and keywords."""
+    language = "en"
+
+    if any(diacritic in text for diacritic in ("ă", "â", "î", "ș", "ț", "Ă", "Â", "Î", "Ș", "Ț")):
+        language = "ro"
     else:
-        language = 'en'
+        language = "en"
 
-    if language != 'en':
-        if (' and ' in text or
-            ' its ' in text or
-            ' of ' in text or
-            ' the ' in text or
-            ' was ' in text):
-            language = 'en'
+    if language != "en":
+        if any(keyword in text for keyword in (" and ", " its ", " of ", " the ", " was ")):
+            language = "en"
 
-    if language != 'ro':
-        if (' de la ' in text or
-            ' miliarde ' in text):
-            language = 'ro'
+    if language != "ro":
+        if any(keyword in text for keyword in (" de la ", " miliarde ")):
+            language = "ro"
 
-    if (' al patrulea ' in text or
-        'mbasadorul' in text or
-        'interzis' in text):
-        language = 'ro'
+    if any(keyword in text for keyword in (" al patrulea ", "mbasadorul", "interzis")):
+        language = "ro"
 
     return language
 
 
-def try_import(filepath, module_name):
+def try_import(filepath: str, module_name: str) -> Optional[Any]:
+    """Dynamically import a module from a file path."""
     if not os.path.exists(filepath):
         return None
 
     spec = importlib.util.spec_from_file_location(module_name, filepath)
+    if spec is None or spec.loader is None:
+        return None
+
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
 
