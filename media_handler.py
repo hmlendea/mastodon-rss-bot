@@ -100,8 +100,9 @@ def process_media_urls(
             logger.debug("Skipping media (upload failed): %s", media_url)
 
     # Also check feed entry links for images
-    if hasattr(linked_page, "links"):
-        for link in linked_page.links:
+    linked_links = getattr(linked_page, "links", None)
+    if linked_links:
+        for link in linked_links:
             if "image" in link.type and link.href not in media_urls_posted:
                 media_content = download_media(link.href)
                 if media_content:
