@@ -4,5 +4,5 @@ feedparser==6.0.11
 lxml==6.1.0
 Mastodon.py==1.9.0
 regex==2024.11.6
-requests==2.32.3
+requests==2.33.0
 beautifulsoup4==4.12.3
